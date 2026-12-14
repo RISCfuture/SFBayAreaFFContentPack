@@ -5,18 +5,24 @@ aviation pilots.
 
 ## Installation
 
-On the iOS device that has ForeFlight installed, open this link in Safari:
+On the iOS device that has ForeFlight installed, tap this link, or long-press it
+and choose **Open in ForeFlight**:
 
 **[Install in ForeFlight][install]**
 
-When the preview appears, long-press or pull the page down and tap **Open in
-ForeFlight**. The pack downloads into **More → Downloads**. You may need to
+ForeFlight opens and adds the pack under **More → Downloads**. You may need to
 force-quit and restart ForeFlight to get the new content to appear.
 
-The link goes through GitHub's `releases/latest` redirect, so bookmarking it
+If the link opens a ForeFlight web page instead of the app, [download the
+pack][download] in Safari. Then, in the Files app's **Downloads** folder,
+long-press the zip file (a single tap unzips it), tap **Share**, and choose
+ForeFlight.
+
+Both links go through GitHub's `releases/latest` redirect, so bookmarking them
 once keeps pulling the newest version of the pack.
 
 [install]: https://foreflight.com/content?downloadURL=https%3A%2F%2Fgithub.com%2FRISCfuture%2FSFBayAreaFFContentPack%2Freleases%2Flatest%2Fdownload%2FSan.Francisco.Bay.Area.Content.Pack.zip
+[download]: https://github.com/RISCfuture/SFBayAreaFFContentPack/releases/latest/download/San.Francisco.Bay.Area.Content.Pack.zip
 
 ## Contributing
 

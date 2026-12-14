@@ -41,7 +41,27 @@ jobs:
           # matches the name GitHub actually serves.
           mv -- "$BUILT_ASSET" "$ASSET"
 
+      # Publishes only when the pack content differs from the latest
+      # release; manual runs always publish.
+      - name: Check for pack changes
+        id: changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          latest=$(gh release view --repo "$REPO" --json tagName --jq .tagName 2>/dev/null || true)
+          if [ "$EVENT" = workflow_dispatch ] || [ -z "$latest" ] \
+            || ! git diff --quiet "$latest" HEAD -- byop navdata; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No byop/ or navdata/ changes since $latest; skipping release"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish release
+        if: steps.changes.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -94,6 +114,7 @@ jobs:
             "$ASSET"
 
       - name: Prune old releases
+        if: steps.changes.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
